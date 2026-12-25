@@ -393,6 +393,23 @@ describe('mat4', () => {
             const dotProduct = Math.abs(quat.dot(q, result));
             expect(dotProduct).toBeCloseTo(1, 4);
         });
+
+        it('should ignore a different scale on each axis', () => {
+            // the angles reach each branch of the matrix to quaternion conversion
+            for (const [axis, angle] of [
+                [[1, 2, 3], 0.7],
+                [[3, 1, 1], 3],
+                [[1, 3, 1], 3],
+                [[1, 1, 3], 3],
+            ] as [Vec3, number][]) {
+                const q = quat.setAxisAngle(quat.create(), vec3.normalize([0, 0, 0], axis), angle);
+                const m = mat4.fromRotationTranslationScale(mat4.create(), q, [5, 3, 2], [2, 0.5, 3]);
+
+                const result = mat4.getRotation(quat.create(), m);
+                expect(quat.length(result)).toBeCloseTo(1, 10);
+                expect(Math.abs(quat.dot(q, result))).toBeCloseTo(1, 10);
+            }
+        });
     });
 
     describe('decompose', () => {
@@ -416,6 +433,9 @@ describe('mat4', () => {
             expect(resultS[0]).toBeCloseTo(originalS[0]);
             expect(resultS[1]).toBeCloseTo(originalS[1]);
             expect(resultS[2]).toBeCloseTo(originalS[2]);
+
+            expect(quat.length(resultQ)).toBeCloseTo(1, 10);
+            expect(Math.abs(quat.dot(originalQ, resultQ))).toBeCloseTo(1, 10);
         });
     });
 

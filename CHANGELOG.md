@@ -7,6 +7,7 @@ All notable changes to `math` are listed here. Versions follow [semver](https://
 ### Fixed
 
 - `polygon2.containsPoint` no longer returns `true` for some outside points that are level with a horizontal edge or a repeated vertex. ([#105](https://github.com/pmndrs/math/pull/105))
+- `mat4.getRotation`, `mat4.decompose` and `quat2.fromMat4` return the right rotation when the matrix has a different scale on each axis. The result was a different rotation and not unit length.
 
 ## 0.2.0 - 2026-12-23
 
